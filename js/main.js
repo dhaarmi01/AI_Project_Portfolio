@@ -1,11 +1,49 @@
 /**
  * AI Project Portfolio — Experiment 1
  * Intelligent Web Designing (01AL0501)
- * Vanilla JavaScript (ES6+): navigation, typed role,
+ * Vanilla JavaScript (ES6+): theme, navigation, typed role,
  * canvas network, scroll reveal, and scroll-spy.
  */
 
+const THEME_KEY = "portfolio-theme";
 const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+/* ---------- Theme ---------- */
+const themeToggle = document.querySelector("#theme-toggle");
+
+const getPreferredTheme = () => {
+  try {
+    const stored = localStorage.getItem(THEME_KEY);
+    if (stored === "light" || stored === "dark") {
+      return stored;
+    }
+  } catch (error) {
+    /* localStorage may be unavailable */
+  }
+  return window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
+};
+
+const applyTheme = (theme) => {
+  document.documentElement.setAttribute("data-theme", theme);
+  try {
+    localStorage.setItem(THEME_KEY, theme);
+  } catch (error) {
+    /* ignore quota / privacy errors */
+  }
+  if (themeToggle) {
+    const nextMode = theme === "light" ? "dark" : "light";
+    themeToggle.setAttribute("aria-label", `Switch to ${nextMode} mode`);
+  }
+};
+
+applyTheme(getPreferredTheme());
+
+if (themeToggle) {
+  themeToggle.addEventListener("click", () => {
+    const current = document.documentElement.getAttribute("data-theme") || "dark";
+    applyTheme(current === "light" ? "dark" : "light");
+  });
+}
 
 /* ---------- Mobile navigation ---------- */
 const navToggle = document.querySelector("#nav-toggle");
@@ -188,7 +226,8 @@ const startNetwork = () => {
   };
 
   const strokeColor = () => {
-    return [34, 211, 238];
+    const dark = document.documentElement.getAttribute("data-theme") !== "light";
+    return dark ? [34, 211, 238] : [14, 116, 144];
   };
 
   const draw = () => {

@@ -592,16 +592,6 @@ a:hover {
   color: var(--muted);
 }
 
-.about-prose p:first-child::first-letter {
-  float: left;
-  font-family: var(--font-serif);
-  font-size: 3.4rem;
-  font-style: italic;
-  line-height: 0.8;
-  padding: 0.15rem 0.45rem 0 0;
-  color: var(--accent);
-}
-
 .facts-card,
 .education-card,
 .notice-card,

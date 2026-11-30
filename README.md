@@ -3,29 +3,27 @@
 A responsive static portfolio website built for **Experiment 1** of **Intelligent Web Designing (01AL0501)** at Marwadi University.
 
 **Student:** Dhaarmi Kanjiya  
-**Enrolment No.:**   
-**Class:**   
 **Programme:** B.S. Artificial Intelligence & Data Science  
 **Institution:** Faculty of Engineering and Technology, Marwadi University, Rajkot  
 **Academic year:** 2026-27
 
-The page contains only facts that were provided for this practical (student records and LinkedIn profile screenshots). No project, metric, contact address or skill percentage was invented. Sections that are still unknown are marked clearly as “coming soon” or “to be added”.
+The page contains only facts that were provided for this practical (student records and LinkedIn profile screenshots). No project, metric, contact address or skill percentage was invented. Sections that are still unknown are marked clearly as “coming soon” or “to be added”. The public page focuses on profile details (about, education, leadership, skills and certifications) and does not display a student enrolment number or class code.
 
 Live URL (GitHub Pages): **pending** — the site has not been pushed or published yet.
 
 ## Features
 
 - Semantic HTML5 layout (`header`, `nav`, `main`, `section`, `article`, `footer`)
-- Dark-first “AI lab” theme with a restrained cyan–violet accent, a subtle grain/grid, and glass-style cards (`backdrop-filter`)
-- CSS custom properties for theming; a polished light theme is also available
-- Dark / light colour theme, remembered with `localStorage` (and a first-visit fallback to `prefers-color-scheme`, defaulting to dark)
-- Lightweight canvas neural-network background in the hero, paused when off-screen and disabled when `prefers-reduced-motion` is set
+- Light-first editorial design with a rose / blush / soft magenta palette, cream backgrounds, and serif display typography (Cormorant Garamond with Figtree)
+- A wine / rosewood dark theme that keeps the same pink tones (no blue accents)
+- CSS custom properties for theming; the colour theme is remembered with `localStorage` (light is the designed default)
+- Soft wash backgrounds in the hero; motion is disabled when `prefers-reduced-motion` is set
 - Animated typed role line (static list of recorded roles if reduced motion is preferred)
 - Scroll-reveal and sticky-navigation scroll-spy via `IntersectionObserver`
 - CSS3 Flexbox and Grid, with media queries for desktop (1280 px), tablet (768 px) and mobile (390 px)
 - Mobile navigation toggle
 - Skills listed as named chips only — no invented proficiency percentages
-- Initials avatar (DK); no photograph
+- Initials monogram (DK); no photograph
 - Projects marked “coming soon”; contact marked “to be added”
 - No email address, phone number, GitHub link or LinkedIn URL (those details were not provided)
 - Vanilla JavaScript (ES6+ only; no build tools or frameworks)
@@ -69,6 +67,11 @@ git add index.html css/style.css js/main.js README.md
 git commit -m "Add dark/light theme toggle with localStorage"
 git checkout main
 git merge --no-ff feature/dark-mode -m "Merge branch 'feature/dark-mode'"
+git checkout -b feature/pink-redesign
+git add index.html css/style.css js/main.js README.md
+git commit -m "Redesign portfolio with a light-first rose editorial theme"
+git checkout main
+git merge --no-ff feature/pink-redesign -m "Merge branch 'feature/pink-redesign'"
 ```
 
 Inspect the history with:
@@ -99,8 +102,8 @@ Do not push from the lab machine until the preview has been approved.
 ## Technologies
 
 - HTML5, CSS3, JavaScript (ES6+)
-- Google Fonts (Inter, Space Grotesk, JetBrains Mono) loaded from a CDN
-- Canvas 2D, IntersectionObserver, localStorage
+- Google Fonts (Cormorant Garamond, Figtree) loaded from a CDN
+- IntersectionObserver, localStorage
 - Git and GitHub Pages (hosting pending)
 
 ## Course

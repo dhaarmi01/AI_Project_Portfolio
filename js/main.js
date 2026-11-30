@@ -243,18 +243,28 @@ const fitHeroName = () => {
   if (!title) {
     return;
   }
-  title.querySelectorAll(".hero-given, .hero-family").forEach((el) => {
+  const lines = title.querySelectorAll(".hero-given, .hero-family");
+  lines.forEach((el) => {
     el.style.fontSize = "";
-    const available = title.clientWidth;
-    if (!available) {
-      return;
-    }
-    const current = Number.parseFloat(window.getComputedStyle(el).fontSize);
-    const width = el.scrollWidth;
-    if (width > available && current > 0) {
-      el.style.fontSize = `${(current * available) / width * 0.98}px`;
-    }
   });
+  const available = title.clientWidth;
+  if (!available || lines.length === 0) {
+    return;
+  }
+  const current = Number.parseFloat(window.getComputedStyle(lines[0]).fontSize);
+  if (!current) {
+    return;
+  }
+  let widest = 0;
+  lines.forEach((el) => {
+    widest = Math.max(widest, el.scrollWidth);
+  });
+  if (widest > available) {
+    const fitted = `${(current * available) / widest * 0.98}px`;
+    lines.forEach((el) => {
+      el.style.fontSize = fitted;
+    });
+  }
 };
 
 fitHeroName();

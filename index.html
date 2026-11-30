@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&amp;family=Figtree:ital,wght@0,400;0,500;0,600;0,700;1,400&amp;display=swap" rel="stylesheet">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='16' fill='%23F8E6EA'/%3E%3Ccircle cx='16' cy='16' r='13.5' fill='none' stroke='%239F2D52' stroke-width='1.2'/%3E%3Ctext x='16' y='21' text-anchor='middle' font-family='Georgia,serif' font-size='11' font-weight='700' fill='%239F2D52'%3EDK%3C/text%3E%3C/svg%3E">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='16' fill='%230B0D0A'/%3E%3Ccircle cx='16' cy='16' r='13.5' fill='none' stroke='%2376B900' stroke-width='1.2'/%3E%3Ctext x='16' y='21' text-anchor='middle' font-family='Georgia,serif' font-size='11' font-weight='700' fill='%2376B900'%3EDK%3C/text%3E%3C/svg%3E">
   <script>
     /* Apply stored theme before CSS paints, to avoid a flash. Light is the designed default. */
     (() => {
@@ -31,6 +31,7 @@
   <a class="skip-link" href="#main">Skip to main content</a>
   <div class="wash wash-a" aria-hidden="true"></div>
   <div class="wash wash-b" aria-hidden="true"></div>
+  <div class="page-grid" aria-hidden="true"></div>
 
   <header class="site-header" id="top">
     <div class="container header-inner">
@@ -72,6 +73,68 @@
 
   <main id="main">
     <section class="hero" id="home" aria-labelledby="hero-title">
+      <svg class="hero-mesh" viewBox="0 0 960 620" preserveAspectRatio="xMaxYMid slice" aria-hidden="true" focusable="false">
+        <defs>
+          <pattern id="compute-grid" width="40" height="40" patternUnits="userSpaceOnUse">
+            <path d="M40 0H0V40" fill="none" stroke="currentColor" stroke-width="0.6"/>
+          </pattern>
+        </defs>
+        <rect width="960" height="620" fill="url(#compute-grid)" opacity="0.55"/>
+        <g fill="none" stroke="currentColor" stroke-width="1.15" stroke-linecap="square">
+          <path d="M80 80h140v70h90"/>
+          <path d="M80 80v160h70"/>
+          <path d="M520 70h180v110H580v80"/>
+          <path d="M700 280h140v160H620v-70"/>
+          <path d="M200 360h120v90h220"/>
+          <path d="M840 90v80h60v200"/>
+          <path d="M360 120h80v200h-40v80"/>
+          <path d="M120 480h260v60"/>
+        </g>
+        <g fill="currentColor">
+          <circle cx="80" cy="80" r="3.2"/>
+          <circle cx="220" cy="80" r="3.2"/>
+          <circle cx="220" cy="150" r="3.2"/>
+          <circle cx="310" cy="150" r="3.2"/>
+          <circle cx="80" cy="240" r="3.2"/>
+          <circle cx="150" cy="240" r="3.2"/>
+          <circle cx="520" cy="70" r="3.2"/>
+          <circle cx="700" cy="70" r="3.2"/>
+          <circle cx="700" cy="180" r="3.2"/>
+          <circle cx="580" cy="180" r="3.2"/>
+          <circle cx="580" cy="260" r="3.2"/>
+          <circle cx="700" cy="280" r="3.2"/>
+          <circle cx="840" cy="280" r="3.2"/>
+          <circle cx="840" cy="440" r="3.2"/>
+          <circle cx="620" cy="440" r="3.2"/>
+          <circle cx="620" cy="370" r="3.2"/>
+          <circle cx="200" cy="360" r="3.2"/>
+          <circle cx="320" cy="360" r="3.2"/>
+          <circle cx="320" cy="450" r="3.2"/>
+          <circle cx="540" cy="450" r="3.2"/>
+          <circle cx="840" cy="90" r="3.2"/>
+          <circle cx="840" cy="170" r="3.2"/>
+          <circle cx="900" cy="170" r="3.2"/>
+          <circle cx="900" cy="370" r="3.2"/>
+          <circle cx="360" cy="120" r="3.2"/>
+          <circle cx="440" cy="120" r="3.2"/>
+          <circle cx="440" cy="320" r="3.2"/>
+          <circle cx="400" cy="320" r="3.2"/>
+          <circle cx="400" cy="400" r="3.2"/>
+          <circle cx="120" cy="480" r="3.2"/>
+          <circle cx="380" cy="480" r="3.2"/>
+          <circle cx="380" cy="540" r="3.2"/>
+        </g>
+        <g fill="none" stroke="currentColor" stroke-width="1">
+          <rect x="250" y="200" width="44" height="44" rx="3"/>
+          <rect x="302" y="200" width="44" height="44" rx="3"/>
+          <rect x="250" y="252" width="44" height="44" rx="3"/>
+          <rect x="302" y="252" width="44" height="44" rx="3"/>
+          <rect x="740" y="470" width="36" height="36" rx="3"/>
+          <rect x="784" y="470" width="36" height="36" rx="3"/>
+          <rect x="740" y="514" width="36" height="36" rx="3"/>
+          <rect x="784" y="514" width="36" height="36" rx="3"/>
+        </g>
+      </svg>
       <div class="container hero-layout">
         <div class="hero-copy">
           <p class="kicker">

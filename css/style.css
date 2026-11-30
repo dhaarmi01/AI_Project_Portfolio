@@ -1,24 +1,26 @@
 /* ============================================================
    Dhaarmi Kanjiya — AI Project Portfolio
    Intelligent Web Designing (01AL0501)
-   Light-first editorial design with a rose / blush palette.
-   Dark theme uses wine and rosewood tones. No blue accents.
+   Light-first green compute theme: green (#76B900 family)
+   with charcoal and clean light neutrals. Dark theme is
+   black and green. Original circuit / compute-grid motifs only.
    ============================================================ */
 
 :root {
-  --bg: #fbf6f3;
-  --bg-alt: #f6ebe8;
-  --surface: #fffdfb;
-  --ink: #2b181c;
-  --muted: #5a333a;
-  --faint: #7a4e57;
-  --line: rgba(159, 45, 82, 0.18);
-  --line-strong: rgba(159, 45, 82, 0.32);
-  --accent: #9f2d52;
-  --accent-soft: #e8a0b0;
-  --accent-wash: rgba(159, 45, 82, 0.08);
-  --on-accent: #fff8f6;
-  --shadow: 0 18px 40px rgba(90, 28, 48, 0.08);
+  --bg: #f4f6f1;
+  --bg-alt: #e9eee4;
+  --surface: #ffffff;
+  --ink: #141714;
+  --muted: #3f4a38;
+  --faint: #5a6652;
+  --line: rgba(20, 23, 20, 0.12);
+  --line-strong: rgba(20, 23, 20, 0.22);
+  --accent: #3a6800;
+  --accent-soft: #76b900;
+  --accent-wash: rgba(118, 185, 0, 0.14);
+  --on-accent: #f4f6f1;
+  --tech: #76b900;
+  --shadow: 0 18px 40px rgba(20, 23, 20, 0.08);
   --header-h: 4.5rem;
   --font-serif: "Cormorant Garamond", "Palatino Linotype", Palatino, serif;
   --font-sans: "Figtree", "Segoe UI", system-ui, sans-serif;
@@ -28,19 +30,20 @@
 }
 
 [data-theme="dark"] {
-  --bg: #261318;
-  --bg-alt: #1f1014;
-  --surface: #3a1e26;
-  --ink: #fbf0f2;
-  --muted: #e5c4cb;
-  --faint: #d7aeb6;
-  --line: rgba(243, 167, 184, 0.2);
-  --line-strong: rgba(243, 167, 184, 0.36);
-  --accent: #f3a7b8;
-  --accent-soft: #c45b75;
-  --accent-wash: rgba(243, 167, 184, 0.12);
-  --on-accent: #2b151a;
-  --shadow: 0 18px 40px rgba(0, 0, 0, 0.35);
+  --bg: #0b0d0a;
+  --bg-alt: #10140d;
+  --surface: #161b12;
+  --ink: #f3f6ee;
+  --muted: #c5d0b4;
+  --faint: #a7b394;
+  --line: rgba(118, 185, 0, 0.22);
+  --line-strong: rgba(118, 185, 0, 0.4);
+  --accent: #76b900;
+  --accent-soft: #9ad12a;
+  --accent-wash: rgba(118, 185, 0, 0.12);
+  --on-accent: #0b0d0a;
+  --tech: #76b900;
+  --shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
   color-scheme: dark;
 }
 
@@ -67,8 +70,8 @@ body {
   line-height: 1.7;
   color: var(--ink);
   background:
-    radial-gradient(900px 520px at 100% -10%, rgba(232, 160, 176, 0.28), transparent 55%),
-    radial-gradient(700px 420px at -10% 20%, rgba(159, 45, 82, 0.08), transparent 50%),
+    radial-gradient(900px 520px at 100% -10%, rgba(118, 185, 0, 0.12), transparent 55%),
+    radial-gradient(700px 420px at -10% 20%, rgba(20, 23, 20, 0.04), transparent 50%),
     var(--bg);
   min-height: 100%;
   overflow-x: hidden;
@@ -76,8 +79,8 @@ body {
 
 [data-theme="dark"] body {
   background:
-    radial-gradient(900px 520px at 100% -10%, rgba(196, 91, 117, 0.22), transparent 55%),
-    radial-gradient(700px 420px at -10% 20%, rgba(243, 167, 184, 0.08), transparent 50%),
+    radial-gradient(900px 520px at 100% -10%, rgba(118, 185, 0, 0.16), transparent 55%),
+    radial-gradient(700px 420px at -10% 20%, rgba(118, 185, 0, 0.07), transparent 50%),
     var(--bg);
 }
 
@@ -133,7 +136,7 @@ a:hover {
   height: 28rem;
   right: -8rem;
   top: 8rem;
-  background: #f0c4cf;
+  background: #c5e56a;
 }
 
 .wash-b {
@@ -141,17 +144,17 @@ a:hover {
   height: 22rem;
   left: -8rem;
   bottom: 10%;
-  background: #f6d7c8;
+  background: #d7e3c8;
 }
 
 [data-theme="dark"] .wash-a {
-  background: #7a3148;
-  opacity: 0.35;
+  background: #76b900;
+  opacity: 0.18;
 }
 
 [data-theme="dark"] .wash-b {
-  background: #5a2836;
-  opacity: 0.4;
+  background: #3a6800;
+  opacity: 0.28;
 }
 
 .skip-link {
@@ -951,4 +954,110 @@ a:hover {
   .btn-primary:hover {
     transform: none;
   }
+}
+
+
+/* ----- Compute motifs and dream line ----- */
+.page-grid {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0.28;
+  background-image:
+    linear-gradient(to right, color-mix(in srgb, var(--tech) 35%, transparent) 1px, transparent 1px),
+    linear-gradient(to bottom, color-mix(in srgb, var(--tech) 35%, transparent) 1px, transparent 1px);
+  background-size: 48px 48px;
+  mask-image: radial-gradient(ellipse at 80% 10%, #000 10%, transparent 62%);
+}
+
+[data-theme="dark"] .page-grid {
+  opacity: 0.2;
+}
+
+.hero {
+  overflow: hidden;
+}
+
+.hero-mesh {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  color: var(--tech);
+  opacity: 0.28;
+  z-index: 0;
+  pointer-events: none;
+}
+
+[data-theme="dark"] .hero-mesh {
+  opacity: 0.38;
+}
+
+.hero-layout,
+.hero-copy,
+.portrait-panel {
+  position: relative;
+  z-index: 1;
+}
+
+.dream-line {
+  margin: 1.05rem 0 0;
+  padding: 0.7rem 0 0;
+  border-top: 1px solid var(--line);
+  font-size: 1.02rem;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.dream-line::before {
+  content: "";
+  display: inline-block;
+  width: 0.55rem;
+  height: 0.55rem;
+  margin-right: 0.55rem;
+  background: var(--tech);
+  vertical-align: 0.05rem;
+}
+
+.affiliation-note {
+  margin: 0.45rem 0 0;
+  font-size: 0.82rem;
+  line-height: 1.5;
+  color: var(--faint);
+}
+
+.footer-copy .affiliation-note {
+  margin-top: 0.45rem;
+  max-width: 36rem;
+}
+
+.monogram-ring {
+  box-shadow: inset 0 0 0 7px var(--surface), inset 0 0 0 8px var(--tech);
+}
+
+.logo-mark {
+  box-shadow: inset 0 0 0 3px var(--bg), inset 0 0 0 4px var(--tech);
+}
+
+.section-index {
+  color: var(--tech);
+}
+
+.education-card {
+  border-left-color: var(--tech);
+}
+
+.kicker-rule {
+  background: var(--tech);
+}
+
+.btn-primary {
+  background: var(--tech);
+  color: #0b0d0a;
+}
+
+.btn-primary:hover {
+  color: #0b0d0a;
+  filter: brightness(1.06);
 }

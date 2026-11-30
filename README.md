@@ -7,17 +7,18 @@ A responsive static portfolio website built for **Experiment 1** of **Intelligen
 **Institution:** Faculty of Engineering and Technology, Marwadi University, Rajkot  
 **Academic year:** 2026-27
 
-The page contains only facts that were provided for this practical (student records and LinkedIn profile screenshots). No project, metric, contact address or skill percentage was invented. Sections that are still unknown are marked clearly as “coming soon” or “to be added”. The public page focuses on profile details (about, education, leadership, skills and certifications) and does not display a student enrolment number or class code.
+The page contains only facts that were provided for this practical (student records and LinkedIn profile screenshots). No project, metric, contact address, skill percentage, internship or affiliation was invented. Sections that are still unknown are marked clearly as “coming soon” or “to be added”. The public page focuses on profile details (about, education, leadership, skills and certifications) and does not display a student enrolment number or class code.
 
 Live URL (GitHub Pages): **pending** — the site has not been pushed or published yet.
 
 ## Features
 
 - Semantic HTML5 layout (`header`, `nav`, `main`, `section`, `article`, `footer`)
-- Light-first editorial design with a rose / blush / soft magenta palette, cream backgrounds, and serif display typography (Cormorant Garamond with Figtree)
-- A wine / rosewood dark theme that keeps the same pink tones (no blue accents)
+- Light-first design with a signature green (#76B900 family), charcoal and clean light neutrals, and serif display typography (Cormorant Garamond with Figtree)
+- A black-and-green dark theme
+- Original compute-grid and circuit-trace motifs in SVG/CSS (no third-party logo or trademarked artwork)
 - CSS custom properties for theming; the colour theme is remembered with `localStorage` (light is the designed default)
-- Soft wash backgrounds in the hero; motion is disabled when `prefers-reduced-motion` is set
+- Soft wash and grid backgrounds in the hero; motion is disabled when `prefers-reduced-motion` is set
 - Animated typed role line (static list of recorded roles if reduced motion is preferred)
 - Scroll-reveal and sticky-navigation scroll-spy via `IntersectionObserver`
 - CSS3 Flexbox and Grid, with media queries for desktop (1280 px), tablet (768 px) and mobile (390 px)
@@ -72,6 +73,11 @@ git add index.html css/style.css js/main.js README.md
 git commit -m "Redesign portfolio with a light-first rose editorial theme"
 git checkout main
 git merge --no-ff feature/pink-redesign -m "Merge branch 'feature/pink-redesign'"
+git checkout -b feature/green-theme
+git add index.html css/style.css js/main.js README.md
+git commit -m "Restyle portfolio around a green compute theme"
+git checkout main
+git merge --no-ff feature/green-theme -m "Merge branch 'feature/green-theme'"
 ```
 
 Inspect the history with:

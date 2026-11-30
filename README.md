@@ -17,7 +17,8 @@ Live URL (GitHub Pages): **pending** — the site has not been pushed or publish
 
 - Semantic HTML5 layout (`header`, `nav`, `main`, `section`, `article`, `footer`)
 - Dark-first “AI lab” theme with a restrained cyan–violet accent, a subtle grain/grid, and glass-style cards (`backdrop-filter`)
-- CSS custom properties for a dark-first “AI lab” colour theme
+- CSS custom properties for theming; a polished light theme is also available
+- Dark / light colour theme, remembered with `localStorage` (and a first-visit fallback to `prefers-color-scheme`, defaulting to dark)
 - Lightweight canvas neural-network background in the hero, paused when off-screen and disabled when `prefers-reduced-motion` is set
 - Animated typed role line (static list of recorded roles if reduced motion is preferred)
 - Scroll-reveal and sticky-navigation scroll-spy via `IntersectionObserver`
@@ -63,6 +64,11 @@ git config user.name "Dhaarmi Kanjiya"
 git config user.email "dhaarmi.kanjiya@example.com"
 git add index.html css/style.css js/main.js README.md
 git commit -m "Initial commit: responsive AI Project Portfolio site"
+git checkout -b feature/dark-mode
+git add index.html css/style.css js/main.js README.md
+git commit -m "Add dark/light theme toggle with localStorage"
+git checkout main
+git merge --no-ff feature/dark-mode -m "Merge branch 'feature/dark-mode'"
 ```
 
 Inspect the history with:

@@ -821,6 +821,11 @@ a:hover {
   grid-template-columns: repeat(2, minmax(0, 1fr));
 }
 
+.highlight-grid > :last-child:nth-child(odd),
+.skill-groups > :last-child:nth-child(odd) {
+  grid-column: 1 / -1;
+}
+
 .skill-group h3 {
   margin: 0 0 0.85rem;
   font-family: var(--font-display);

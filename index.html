@@ -3,41 +3,46 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Portfolio of Dhaarmi Kanjiya, AI &amp; Data Science undergraduate and IEEE WIE Student Chair at Marwadi University.">
+  <meta name="description" content="Portfolio of Dhaarmi Kanjiya, B.S. Artificial Intelligence &amp; Data Science undergraduate and IEEE WIE Student Chair at Marwadi University.">
+  <meta name="author" content="Dhaarmi Kanjiya">
+  <meta name="theme-color" content="#0a0c0a" id="meta-theme-color">
+  <meta property="og:title" content="Dhaarmi Kanjiya | AI &amp; Data Science Undergraduate">
+  <meta property="og:description" content="Personal student portfolio of Dhaarmi Kanjiya, B.S. Artificial Intelligence &amp; Data Science at Marwadi University, and IEEE WIE Student Chair.">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Dhaarmi Kanjiya | AI &amp; Data Science Undergraduate">
+  <meta name="twitter:description" content="Personal student portfolio of Dhaarmi Kanjiya, B.S. Artificial Intelligence &amp; Data Science at Marwadi University, and IEEE WIE Student Chair.">
   <title>Dhaarmi Kanjiya | AI &amp; Data Science Undergraduate</title>
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&amp;family=Figtree:ital,wght@0,400;0,500;0,600;0,700;1,400&amp;display=swap" rel="stylesheet">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='16' fill='%230B0D0A'/%3E%3Ccircle cx='16' cy='16' r='13.5' fill='none' stroke='%2376B900' stroke-width='1.2'/%3E%3Ctext x='16' y='21' text-anchor='middle' font-family='Georgia,serif' font-size='11' font-weight='700' fill='%2376B900'%3EDK%3C/text%3E%3C/svg%3E">
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&amp;family=Instrument+Serif:ital@0;1&amp;family=Sora:wght@300;400;500;600;700&amp;family=Syne:wght@600;700;800&amp;display=swap" rel="stylesheet">
   <script>
-    /* Apply stored theme before CSS paints, to avoid a flash. Light is the designed default. */
+    /* Apply stored theme before CSS paints, to avoid a flash. Dark is the designed default. */
     (() => {
-      const key = "portfolio-theme-v2";
-      let theme = "light";
+      const key = "portfolio-theme-v3";
+      let theme = "dark";
       try {
         const stored = localStorage.getItem(key);
         if (stored === "light" || stored === "dark") {
           theme = stored;
         }
       } catch (error) {
-        theme = "light";
+        theme = "dark";
       }
       document.documentElement.setAttribute("data-theme", theme);
+      document.documentElement.style.colorScheme = theme;
     })();
   </script>
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to main content</a>
-  <div class="wash wash-a" aria-hidden="true"></div>
-  <div class="wash wash-b" aria-hidden="true"></div>
-  <div class="page-grid" aria-hidden="true"></div>
-
   <header class="site-header" id="top">
     <div class="container header-inner">
       <a class="logo" href="#top" aria-label="Dhaarmi Kanjiya, back to top">
         <span class="logo-mark" aria-hidden="true">DK</span>
-        <span class="logo-text">Dhaarmi <em>Kanjiya</em></span>
+        <span class="logo-text">Dhaarmi Kanjiya</span>
       </a>
 
       <nav class="site-nav" id="site-nav" aria-label="Primary">
@@ -53,13 +58,13 @@
       </nav>
 
       <div class="header-actions">
-        <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch to dark mode">
-          <svg class="theme-icon theme-icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-            <path d="M18 14.5A7.5 7.5 0 1 1 11 4.5 6 6 0 0 0 18 14.5z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
-          </svg>
+        <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch to light mode">
           <svg class="theme-icon theme-icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-            <circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="1.8"/>
-            <path d="M12 3v2M12 19v2M4.2 4.2l1.4 1.4M18.4 18.4l1.4 1.4M3 12h2M19 12h2M4.2 19.8l1.4-1.4M18.4 5.6l1.4-1.4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+            <circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="1.7"/>
+            <path d="M12 3v2M12 19v2M4.2 4.2l1.4 1.4M18.4 18.4l1.4 1.4M3 12h2M19 12h2M4.2 19.8l1.4-1.4M18.4 5.6l1.4-1.4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+          </svg>
+          <svg class="theme-icon theme-icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M18 14.5A7.5 7.5 0 1 1 11 4.5 6 6 0 0 0 18 14.5z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>
           </svg>
         </button>
         <button class="nav-toggle" id="nav-toggle" type="button" aria-controls="site-nav" aria-expanded="false" aria-label="Open menu">
@@ -73,93 +78,35 @@
 
   <main id="main">
     <section class="hero" id="home" aria-labelledby="hero-title">
-      <svg class="hero-mesh" viewBox="0 0 960 620" preserveAspectRatio="xMaxYMid slice" aria-hidden="true" focusable="false">
-        <defs>
-          <pattern id="compute-grid" width="40" height="40" patternUnits="userSpaceOnUse">
-            <path d="M40 0H0V40" fill="none" stroke="currentColor" stroke-width="0.6"/>
-          </pattern>
-        </defs>
-        <rect width="960" height="620" fill="url(#compute-grid)" opacity="0.55"/>
-        <g fill="none" stroke="currentColor" stroke-width="1.15" stroke-linecap="square">
-          <path d="M80 80h140v70h90"/>
-          <path d="M80 80v160h70"/>
-          <path d="M520 70h180v110H580v80"/>
-          <path d="M700 280h140v160H620v-70"/>
-          <path d="M200 360h120v90h220"/>
-          <path d="M840 90v80h60v200"/>
-          <path d="M360 120h80v200h-40v80"/>
-          <path d="M120 480h260v60"/>
-        </g>
-        <g fill="currentColor">
-          <circle cx="80" cy="80" r="3.2"/>
-          <circle cx="220" cy="80" r="3.2"/>
-          <circle cx="220" cy="150" r="3.2"/>
-          <circle cx="310" cy="150" r="3.2"/>
-          <circle cx="80" cy="240" r="3.2"/>
-          <circle cx="150" cy="240" r="3.2"/>
-          <circle cx="520" cy="70" r="3.2"/>
-          <circle cx="700" cy="70" r="3.2"/>
-          <circle cx="700" cy="180" r="3.2"/>
-          <circle cx="580" cy="180" r="3.2"/>
-          <circle cx="580" cy="260" r="3.2"/>
-          <circle cx="700" cy="280" r="3.2"/>
-          <circle cx="840" cy="280" r="3.2"/>
-          <circle cx="840" cy="440" r="3.2"/>
-          <circle cx="620" cy="440" r="3.2"/>
-          <circle cx="620" cy="370" r="3.2"/>
-          <circle cx="200" cy="360" r="3.2"/>
-          <circle cx="320" cy="360" r="3.2"/>
-          <circle cx="320" cy="450" r="3.2"/>
-          <circle cx="540" cy="450" r="3.2"/>
-          <circle cx="840" cy="90" r="3.2"/>
-          <circle cx="840" cy="170" r="3.2"/>
-          <circle cx="900" cy="170" r="3.2"/>
-          <circle cx="900" cy="370" r="3.2"/>
-          <circle cx="360" cy="120" r="3.2"/>
-          <circle cx="440" cy="120" r="3.2"/>
-          <circle cx="440" cy="320" r="3.2"/>
-          <circle cx="400" cy="320" r="3.2"/>
-          <circle cx="400" cy="400" r="3.2"/>
-          <circle cx="120" cy="480" r="3.2"/>
-          <circle cx="380" cy="480" r="3.2"/>
-          <circle cx="380" cy="540" r="3.2"/>
-        </g>
-        <g fill="none" stroke="currentColor" stroke-width="1">
-          <rect x="250" y="200" width="44" height="44" rx="3"/>
-          <rect x="302" y="200" width="44" height="44" rx="3"/>
-          <rect x="250" y="252" width="44" height="44" rx="3"/>
-          <rect x="302" y="252" width="44" height="44" rx="3"/>
-          <rect x="740" y="470" width="36" height="36" rx="3"/>
-          <rect x="784" y="470" width="36" height="36" rx="3"/>
-          <rect x="740" y="514" width="36" height="36" rx="3"/>
-          <rect x="784" y="514" width="36" height="36" rx="3"/>
-        </g>
-      </svg>
+      <canvas id="mesh-canvas" class="mesh-canvas" aria-hidden="true"></canvas>
+      <div class="mesh-veil" aria-hidden="true"></div>
       <div class="container hero-layout">
+        <div class="hero-main">
+        <p class="kicker">
+          <span>Portfolio</span>
+          <span class="kicker-dot" aria-hidden="true"></span>
+          <span>Marwadi University</span>
+        </p>
+        <h1 id="hero-title" class="hero-title">
+          <span class="hero-given">Dhaarmi</span>
+          <span class="hero-family">Kanjiya</span>
+        </h1>
         <div class="hero-copy">
-          <p class="kicker">
-            <span>Portfolio</span>
-            <span class="kicker-rule" aria-hidden="true"></span>
-            <span>Marwadi University</span>
-          </p>
-          <h1 id="hero-title" class="hero-title">
-            <span class="hero-given">Dhaarmi</span>
-            <span class="hero-family">Kanjiya</span>
-          </h1>
           <p class="hero-role">
-            <span class="sr-only">Roles: AI and Data Science Undergraduate, and IEEE WIE Student Chair at Marwadi University.</span>
-            <span class="hero-role-visual" aria-hidden="true">
-              <span id="typed-role">AI &amp; Data Science Undergraduate</span><span class="caret"></span>
-            </span>
+            <span>AI &amp; Data Science Undergraduate</span>
+            <span class="role-rule" aria-hidden="true"></span>
+            <span>IEEE WIE Student Chair at Marwadi University</span>
           </p>
           <p class="hero-lead">
-            AI &amp; Data Science undergraduate at Marwadi University, with a strong interest
-            in Data Science, Artificial Intelligence, and Data Structures &amp; Algorithms.
+            A B.S. Artificial Intelligence &amp; Data Science undergraduate at
+            Marwadi University, with a strong interest in Data Science,
+            Artificial Intelligence, and Data Structures &amp; Algorithms.
           </p>
           <div class="hero-actions">
             <a class="btn btn-primary" href="#leadership">View leadership</a>
             <a class="btn btn-ghost" href="#about">About me</a>
           </div>
+        </div>
         </div>
 
         <aside class="portrait-panel" aria-label="Profile summary">
@@ -194,7 +141,7 @@
     <section class="section" id="about" aria-labelledby="about-title">
       <div class="container section-split">
         <header class="section-head" data-reveal>
-          <p class="section-index" aria-hidden="true">01</p>
+          <p class="section-index">01</p>
           <h2 id="about-title">Personal information</h2>
         </header>
 
@@ -221,7 +168,7 @@
             </p>
           </div>
 
-          <div class="facts-card" data-reveal>
+          <div class="facts-card glass-card" data-reveal>
             <h3 class="facts-title">At a glance</h3>
             <dl class="facts-list">
               <div>
@@ -253,42 +200,45 @@
     <section class="section section-alt" id="education" aria-labelledby="education-title">
       <div class="container section-split">
         <header class="section-head" data-reveal>
-          <p class="section-index" aria-hidden="true">02</p>
+          <p class="section-index">02</p>
           <h2 id="education-title">Where I study</h2>
         </header>
 
-        <div class="education-card" data-reveal>
+        <article class="education-card glass-card" data-reveal>
           <p class="edu-place">Marwadi University, Rajkot</p>
           <h3>B.S. Artificial Intelligence &amp; Data Science</h3>
           <p class="edu-meta">2024 – Present · Faculty of Engineering and Technology</p>
           <p>Undergraduate, Semester 5. Academic year 2026-27.</p>
-        </div>
+        </article>
       </div>
     </section>
 
     <section class="section" id="leadership" aria-labelledby="leadership-title">
       <div class="container">
         <header class="section-head section-head-wide" data-reveal>
-          <p class="section-index" aria-hidden="true">03</p>
+          <p class="section-index">03</p>
           <div>
             <h2 id="leadership-title">Activities and outreach</h2>
             <p class="section-intro">Roles and events recorded from Dhaarmi’s own updates. No dates or titles have been added beyond what was provided.</p>
           </div>
         </header>
 
-        <div class="feature-stack">
-          <article class="feature feature-lead" data-reveal>
-            <p class="feature-kicker">Student leadership</p>
-            <h3>IEEE WIE Student Chair at Marwadi University</h3>
-            <p>
-              Main anchor for <strong>GameForge: Women in AI</strong> on 14 August 2026,
-              organised by the MU IEEE WIE Chapter with the Department of CSE AI, ML &amp; DS.
-              The guest speaker was Rudra Gesota, Founder of OverTheMoon Studios.
-            </p>
-          </article>
-
-          <div class="feature-pair">
-            <article class="feature" data-reveal>
+        <ol class="timeline">
+          <li class="timeline-item" data-reveal>
+            <p class="timeline-when">14 August 2026</p>
+            <article class="timeline-card glass-card">
+              <p class="feature-kicker">Student leadership</p>
+              <h3>IEEE WIE Student Chair at Marwadi University</h3>
+              <p>
+                Main anchor for <strong>GameForge: Women in AI</strong> on 14 August 2026,
+                organised by the MU IEEE WIE Chapter with the Department of CSE AI, ML &amp; DS.
+                The guest speaker was Rudra Gesota, Founder of OverTheMoon Studios.
+              </p>
+            </article>
+          </li>
+          <li class="timeline-item" data-reveal>
+            <p class="timeline-when">16–17 October 2026</p>
+            <article class="timeline-card glass-card">
               <p class="feature-kicker">Conference anchoring</p>
               <h3>IEEE TEMSCON ASPAC 2026</h3>
               <p>
@@ -297,8 +247,10 @@
                 and conducted the valedictory session on 17 October.
               </p>
             </article>
-
-            <article class="feature" data-reveal>
+          </li>
+          <li class="timeline-item" data-reveal>
+            <p class="timeline-when">Date to be added</p>
+            <article class="timeline-card glass-card">
               <p class="feature-kicker">STEM outreach</p>
               <h3>IEEE WIE STAR Program — AI in Action</h3>
               <p>
@@ -306,15 +258,15 @@
                 Engineering (WIE) STAR Program outreach, with HOD Dr. Tarannum Bloch.
               </p>
             </article>
-          </div>
-        </div>
+          </li>
+        </ol>
       </div>
     </section>
 
     <section class="section section-alt" id="skills" aria-labelledby="skills-title">
       <div class="container">
         <header class="section-head section-head-wide" data-reveal>
-          <p class="section-index" aria-hidden="true">04</p>
+          <p class="section-index">04</p>
           <div>
             <h2 id="skills-title">Skills named on record</h2>
             <p class="section-intro">These are listed as skill names only. No proficiency percentages have been added.</p>
@@ -322,7 +274,7 @@
         </header>
 
         <div class="skill-rows">
-          <article class="skill-row" data-reveal>
+          <article class="skill-row glass-card" data-reveal>
             <h3>Programming and data</h3>
             <ul class="chip-list">
               <li>C</li>
@@ -332,7 +284,7 @@
               <li>SQL</li>
             </ul>
           </article>
-          <article class="skill-row" data-reveal>
+          <article class="skill-row glass-card" data-reveal>
             <h3>Concepts</h3>
             <ul class="chip-list">
               <li>Object-Oriented Programming</li>
@@ -340,7 +292,7 @@
               <li>Problem solving</li>
             </ul>
           </article>
-          <article class="skill-row" data-reveal>
+          <article class="skill-row glass-card" data-reveal>
             <h3>Communication and collaboration</h3>
             <ul class="chip-list">
               <li>Public speaking</li>
@@ -354,41 +306,48 @@
     <section class="section" id="certifications" aria-labelledby="certifications-title">
       <div class="container">
         <header class="section-head section-head-wide" data-reveal>
-          <p class="section-index" aria-hidden="true">05</p>
+          <p class="section-index">05</p>
           <div>
             <h2 id="certifications-title">Licences and certifications</h2>
-            <p class="section-intro">Only the certificates that were visible in the source profile are listed here. Further entries have not been added.</p>
+            <p class="section-intro">
+              Only the certificates that were visible in the source profile are listed here.
+              Further entries have not been added.
+            </p>
+            <p class="cert-count">
+              <span class="cert-count-value" id="cert-count" data-count="6">0</span>
+              <span class="cert-count-label">certificates shown</span>
+            </p>
           </div>
         </header>
 
         <ul class="cert-list">
-          <li data-reveal>
+          <li class="glass-card" data-reveal>
             <p class="cert-issuer">Cisco Networking Academy</p>
             <h3>Linux Essentials</h3>
             <p class="cert-meta">Issued Apr 2026</p>
           </li>
-          <li data-reveal>
+          <li class="glass-card" data-reveal>
             <p class="cert-issuer">Microsoft</p>
             <h3>Microsoft Certified: Azure Fundamentals</h3>
             <p class="cert-meta">Issued Apr 2026 · Credential ID 29178364</p>
           </li>
-          <li data-reveal>
+          <li class="glass-card" data-reveal>
             <p class="cert-issuer">Simplilearn</p>
             <h3>ChatGPT for Everyone</h3>
             <p class="cert-meta">Issued Jul 2025 · Expires Jul 2026 · Credential ID pslt1kmfft</p>
           </li>
-          <li data-reveal>
+          <li class="glass-card" data-reveal>
             <p class="cert-issuer">Marwadi Education Foundation’s Group of Institutions</p>
             <h3>C++ Essentials 1</h3>
             <p class="cert-meta">Issued Mar 2025</p>
           </li>
-          <li data-reveal>
+          <li class="glass-card" data-reveal>
             <p class="cert-issuer">Marwadi University</p>
             <h3>Fashion Show – Audition (MU Fest 2025)</h3>
             <p class="cert-meta">Issued Mar 2025 · Credential ID MU-Fest-2025/Participant/17</p>
             <p class="cert-note">Certificate of participation</p>
           </li>
-          <li data-reveal>
+          <li class="glass-card" data-reveal>
             <p class="cert-issuer">Infosys Springboard</p>
             <h3>Design Thinking</h3>
             <p class="cert-meta">Issued Oct 2025</p>
@@ -400,10 +359,10 @@
     <section class="section section-alt" id="projects" aria-labelledby="projects-title">
       <div class="container section-split">
         <header class="section-head" data-reveal>
-          <p class="section-index" aria-hidden="true">06</p>
+          <p class="section-index">06</p>
           <h2 id="projects-title">AI projects</h2>
         </header>
-        <div class="notice-card" data-reveal>
+        <div class="notice-card glass-card" data-reveal>
           <p class="notice-kicker">Coming soon</p>
           <h3>Projects coming soon</h3>
           <p>Project titles, descriptions and links will be added here when they are provided. No sample or placeholder projects are listed.</p>
@@ -414,10 +373,10 @@
     <section class="section" id="contact" aria-labelledby="contact-title">
       <div class="container section-split">
         <header class="section-head" data-reveal>
-          <p class="section-index" aria-hidden="true">07</p>
+          <p class="section-index">07</p>
           <h2 id="contact-title">Get in touch</h2>
         </header>
-        <div class="notice-card" data-reveal>
+        <div class="notice-card glass-card" data-reveal>
           <p class="notice-kicker">To be added</p>
           <h3>Contact details to be added</h3>
           <p>An email address, GitHub username and other contact links have not been provided yet. No phone number is listed.</p>

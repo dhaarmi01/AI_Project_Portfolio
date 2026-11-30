@@ -14,17 +14,16 @@ Live URL (GitHub Pages): **pending** — the site has not been pushed or publish
 ## Features
 
 - Semantic HTML5 layout (`header`, `nav`, `main`, `section`, `article`, `footer`)
-- Light-first design with a signature green (#76B900 family), charcoal and clean light neutrals, and serif display typography (Cormorant Garamond with Figtree)
-- A black-and-green dark theme
-- Original compute-grid and circuit-trace motifs in SVG/CSS (no third-party logo or trademarked artwork)
-- CSS custom properties for theming; the colour theme is remembered with `localStorage` (light is the designed default)
-- Soft wash and grid backgrounds in the hero; motion is disabled when `prefers-reduced-motion` is set
-- Animated typed role line (static list of recorded roles if reduced motion is preferred)
-- Scroll-reveal and sticky-navigation scroll-spy via `IntersectionObserver`
-- CSS3 Flexbox and Grid, with media queries for desktop (1280 px), tablet (768 px) and mobile (390 px)
-- Mobile navigation toggle
-- Skills listed as named chips only — no invented proficiency percentages
-- Initials monogram (DK); no photograph
+- Dark-first design with near-black surfaces, soft ivory type, and a signature green accent (#76B900 family)
+- An equally polished light theme on warm paper
+- Original compute-grid and neural-mesh canvas (CSS and Canvas 2D only; motion is paused when `prefers-reduced-motion` is set)
+- Distinctive typography: Instrument Serif, Syne, Sora and IBM Plex Mono, loaded from Google Fonts
+- Sticky blurred header, active navigation highlight, and a mobile menu
+- CSS custom properties for theming; the colour theme is remembered with `localStorage` (dark is the designed default)
+- Glass cards with gradient borders, scroll-reveal, and an animated counter only for the number of certificates shown
+- Skills listed as named chips in groups — no invented proficiency percentages
+- Leadership presented as a timeline
+- Initials monogram (DK) and an SVG favicon; no photograph
 - Projects marked “coming soon”; contact marked “to be added”
 - No email address, phone number, GitHub link or LinkedIn URL (those details were not provided)
 - Vanilla JavaScript (ES6+ only; no build tools or frameworks)
@@ -35,6 +34,8 @@ Live URL (GitHub Pages): **pending** — the site has not been pushed or publish
 ```
 .
 ├── index.html
+├── assets/
+│   └── favicon.svg
 ├── css/
 │   └── style.css
 ├── js/
@@ -73,14 +74,14 @@ git add index.html css/style.css js/main.js README.md
 git commit -m "Redesign portfolio with a light-first rose editorial theme"
 git checkout main
 git merge --no-ff feature/pink-redesign -m "Merge branch 'feature/pink-redesign'"
-git checkout -b feature/green-theme
-git add index.html css/style.css js/main.js README.md
-git commit -m "Restyle portfolio around a green compute theme"
+git checkout -b feature/premium-redesign
+git add index.html css/style.css js/main.js README.md assets/favicon.svg
+git commit -m "Rebuild the portfolio with a dark-first premium design"
 git checkout main
-git merge --no-ff feature/green-theme -m "Merge branch 'feature/green-theme'"
+git merge --no-ff feature/premium-redesign -m "Merge branch 'feature/premium-redesign'"
 ```
 
-Inspect the history with:
+Earlier feature branches remain in the local history. Inspect the history with:
 
 ```bash
 git log --oneline --graph --all
@@ -108,8 +109,8 @@ Do not push from the lab machine until the preview has been approved.
 ## Technologies
 
 - HTML5, CSS3, JavaScript (ES6+)
-- Google Fonts (Cormorant Garamond, Figtree) loaded from a CDN
-- IntersectionObserver, localStorage
+- Google Fonts (Instrument Serif, Syne, Sora, IBM Plex Mono) loaded from a CDN
+- Canvas 2D, IntersectionObserver, localStorage
 - Git and GitHub Pages (hosting pending)
 
 ## Course

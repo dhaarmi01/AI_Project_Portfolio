@@ -237,6 +237,145 @@ const startMesh = () => {
 
 startMesh();
 
+/* ---------- Subtle page-background sparkles ---------- */
+const sparkleCanvas = document.querySelector("#sparkle-canvas");
+
+const startSparkles = () => {
+  if (!sparkleCanvas || typeof sparkleCanvas.getContext !== "function") {
+    return;
+  }
+
+  const ctx = sparkleCanvas.getContext("2d", { alpha: true });
+  if (!ctx) {
+    return;
+  }
+
+  const COUNT = 52;
+  const particles = [];
+  let width = 0;
+  let height = 0;
+  let dpr = 1;
+  let frameId = 0;
+  let lastTime = 0;
+
+  const palette = () => {
+    const theme = document.documentElement.getAttribute("data-theme") || "dark";
+    if (theme === "light") {
+      return [
+        { rgb: "80, 120, 20", max: 0.16 },
+        { rgb: "90, 78, 48", max: 0.14 },
+        { rgb: "60, 70, 50", max: 0.11 },
+      ];
+    }
+    return [
+      { rgb: "243, 241, 234", max: 0.28 },
+      { rgb: "200, 184, 154", max: 0.2 },
+      { rgb: "181, 224, 74", max: 0.18 },
+      { rgb: "118, 185, 0", max: 0.14 },
+    ];
+  };
+
+  const seed = () => {
+    particles.length = 0;
+    const colors = palette();
+    for (let i = 0; i < COUNT; i += 1) {
+      const tint = colors[i % colors.length];
+      particles.push({
+        x: Math.random() * width,
+        y: Math.random() * height,
+        r: i % 9 === 0 ? 1.5 + Math.random() * 0.7 : 0.55 + Math.random() * 0.9,
+        phase: Math.random() * Math.PI * 2,
+        twinkle: 0.004 + Math.random() * 0.008,
+        vx: (Math.random() - 0.5) * 0.045,
+        vy: (Math.random() - 0.5) * 0.03,
+        cross: i % 9 === 0,
+        rgb: tint.rgb,
+        max: tint.max,
+      });
+    }
+  };
+
+  const resize = () => {
+    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    width = window.innerWidth;
+    height = window.innerHeight;
+    sparkleCanvas.width = Math.floor(width * dpr);
+    sparkleCanvas.height = Math.floor(height * dpr);
+    sparkleCanvas.style.width = `${width}px`;
+    sparkleCanvas.style.height = `${height}px`;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    if (particles.length === 0) {
+      seed();
+    }
+  };
+
+  const drawParticle = (p, alpha) => {
+    ctx.fillStyle = `rgba(${p.rgb}, ${alpha})`;
+    if (p.cross) {
+      const arm = p.r * 2.1;
+      const thick = 0.7;
+      ctx.fillRect(p.x - arm, p.y - thick / 2, arm * 2, thick);
+      ctx.fillRect(p.x - thick / 2, p.y - arm, thick, arm * 2);
+      return;
+    }
+    ctx.beginPath();
+    ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+    ctx.fill();
+  };
+
+  const paint = (animate, dt) => {
+    ctx.clearRect(0, 0, width, height);
+    for (const p of particles) {
+      if (animate) {
+        p.phase += p.twinkle * dt;
+        p.x += p.vx * dt;
+        p.y += p.vy * dt;
+        if (p.x < -4) p.x = width + 4;
+        if (p.x > width + 4) p.x = -4;
+        if (p.y < -4) p.y = height + 4;
+        if (p.y > height + 4) p.y = -4;
+      }
+      const wave = 0.35 + 0.65 * (0.5 + 0.5 * Math.sin(p.phase));
+      drawParticle(p, p.max * (animate ? wave : 0.55));
+    }
+  };
+
+  resize();
+
+  if (reduceMotion) {
+    paint(false, 0);
+    window.addEventListener("resize", () => {
+      resize();
+      paint(false, 0);
+    }, { passive: true });
+    return;
+  }
+
+  const tick = (time) => {
+    frameId = window.requestAnimationFrame(tick);
+    if (document.hidden) {
+      return;
+    }
+    const dt = lastTime ? Math.min(time - lastTime, 50) : 16;
+    lastTime = time;
+    paint(true, dt / 16);
+  };
+
+  frameId = window.requestAnimationFrame(tick);
+  window.addEventListener("resize", resize, { passive: true });
+  document.addEventListener("visibilitychange", () => {
+    if (document.hidden) {
+      lastTime = 0;
+    }
+  });
+  window.addEventListener("pagehide", () => {
+    window.cancelAnimationFrame(frameId);
+  });
+};
+
+startSparkles();
+
+
 /* ---------- Keep the hero name inside its column ---------- */
 const fitHeroName = () => {
   const title = document.querySelector(".hero-title");

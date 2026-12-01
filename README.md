@@ -16,7 +16,7 @@ Live URL (GitHub Pages): **pending** — the site has not been pushed or publish
 - Semantic HTML5 layout (`header`, `nav`, `main`, `section`, `article`, `footer`)
 - Dark-first design with near-black surfaces, soft ivory type, and a signature green accent (#76B900 family)
 - An equally polished light theme on warm paper
-- Original compute-grid and neural-mesh canvas (CSS and Canvas 2D only; motion is paused when `prefers-reduced-motion` is set)
+- Original compute-grid and neural-mesh canvas in the hero, and a subtle fixed field of twinkling sparkles behind the page (CSS and Canvas 2D only; motion is paused when the tab is hidden and disabled or static when `prefers-reduced-motion` is set)
 - Distinctive typography: Instrument Serif, Syne, Sora and IBM Plex Mono, loaded from Google Fonts
 - Sticky blurred header, active navigation highlight, and a mobile menu
 - CSS custom properties for theming; the colour theme is remembered with `localStorage` (dark is the designed default)

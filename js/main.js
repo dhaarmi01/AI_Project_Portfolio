@@ -5,7 +5,18 @@
  * scroll reveal, scroll-spy, and a counter for the certificates shown.
  * Dark is the designed default. Theme choice is stored separately
  * from earlier versions of this site.
+ * Page copy is loaded from content.json before the interface is wired.
  */
+
+import { loadAndRender } from "./render.js";
+
+const isHome = Boolean(document.querySelector("#home"));
+await loadAndRender(document, { isHome });
+if (document.body.dataset.projectId) {
+  const { renderProjectPage } = await import("./project-page.js");
+  await renderProjectPage(document.body.dataset.projectId);
+}
+
 
 const THEME_KEY = "portfolio-theme-v3";
 const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;

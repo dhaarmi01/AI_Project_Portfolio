@@ -7,9 +7,11 @@ A responsive static portfolio website built for **Experiment 1** of **Intelligen
 **Institution:** Faculty of Engineering and Technology, Marwadi University, Rajkot  
 **Academic year:** 2026-27
 
-The page contains only facts that were provided for this practical (student records and LinkedIn profile screenshots). No project, metric, contact address, skill percentage, internship or affiliation was invented. Sections that are still unknown are marked clearly as “coming soon” or “to be added”. The public page focuses on profile details (about, education, leadership, skills and certifications) and does not display a student enrolment number or class code.
+The page contains only facts that were provided for this practical (student records, LinkedIn profile screenshots, and the Generative AI seminar presentation and research poster). No metric, contact address, skill percentage, internship or affiliation was invented. Contact details that are still unknown are marked “to be added”. The public page does not display a student enrolment number or class code.
 
-Live URL (GitHub Pages): **pending** — the site has not been pushed or published yet.
+Live URL (GitHub Pages): https://dhaarmi01.github.io/AI_Project_Portfolio/
+
+The public page is built from `content.json`. A Generative AI seminar and research-poster write-up is included as a project, with a dedicated page at `projects/generative-ai.html`. New work in this tree is committed locally and is not on the live site until it is pushed.
 
 ## Features
 
@@ -24,22 +26,30 @@ Live URL (GitHub Pages): **pending** — the site has not been pushed or publish
 - Skills listed as named chips in groups — no invented proficiency percentages
 - Leadership presented as a timeline
 - Initials monogram (DK) and an SVG favicon; no photograph
-- Projects marked “coming soon”; contact marked “to be added”
+- A Generative AI seminar and research-poster project, with a card on the home page and a dedicated write-up
+- Contact marked “to be added”
+- Page copy is stored in `content.json` and rendered in the browser
 - No email address, phone number, GitHub link or LinkedIn URL (those details were not provided)
 - Vanilla JavaScript (ES6+ only; no build tools or frameworks)
-- Ready for GitHub Pages (static files only)
+- Hosted on GitHub Pages (static files only)
 
 ## Folder structure
 
 ```
 .
 ├── index.html
+├── content.json
 ├── assets/
 │   └── favicon.svg
 ├── css/
 │   └── style.css
 ├── js/
-│   └── main.js
+│   ├── main.js
+│   ├── render.js
+│   ├── util.js
+│   └── project-page.js
+├── projects/
+│   └── generative-ai.html
 └── README.md
 ```
 
@@ -81,37 +91,30 @@ git checkout main
 git merge --no-ff feature/premium-redesign -m "Merge branch 'feature/premium-redesign'"
 ```
 
+```bash
+git checkout -b feature/genai-project
+git add index.html content.json css/style.css js/ projects/ README.md
+git commit -m "Add a Generative AI seminar and research-poster project"
+git checkout main
+git merge --no-ff feature/genai-project -m "Merge branch 'feature/genai-project'"
+```
+
 Earlier feature branches remain in the local history. Inspect the history with:
 
 ```bash
 git log --oneline --graph --all
 ```
 
-## Publish on GitHub and enable GitHub Pages
+## Repository and GitHub Pages
 
-These steps are written here so the site can be published later. They have **not** been carried out yet. A GitHub username is not on record, so no repository URL or live Pages address is claimed.
-
-1. Sign in to [GitHub](https://github.com) and create a new empty repository (for example `AI_Project_Portfolio`).
-2. In this project folder, add the remote and push the `main` branch:
-
-```bash
-git remote add origin https://github.com/<your-username>/<repository-name>.git
-git branch -M main
-git push -u origin main
-```
-
-3. On GitHub, open the repository → **Settings** → **Pages**.
-4. Under **Build and deployment**, set **Source** to **Deploy from a branch**.
-5. Set the branch to `main` and the folder to `/ (root)`, then click **Save**.
-
-Do not push from the lab machine until the preview has been approved.
+The live site is served from `https://github.com/dhaarmi01/AI_Project_Portfolio`, with Pages set to deploy from the `main` branch root. The Generative AI project page and `content.json` rendering in this tree are local until they are pushed.
 
 ## Technologies
 
 - HTML5, CSS3, JavaScript (ES6+)
 - Google Fonts (Cormorant Garamond, Syne, Sora, IBM Plex Mono) loaded from a CDN
 - Canvas 2D, IntersectionObserver, localStorage
-- Git and GitHub Pages (hosting pending)
+- Git and GitHub Pages
 
 ## Course
 

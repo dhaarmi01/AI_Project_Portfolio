@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-base="./">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -34,10 +34,24 @@
       document.documentElement.style.colorScheme = theme;
     })();
   </script>
+  <script>
+    /* Start fetching page copy as early as possible. */
+    (() => {
+      const base = document.documentElement.getAttribute("data-base") || "./";
+      window.__portfolioContent = fetch(new URL("content.json", new URL(base, document.baseURI)), { cache: "no-store" })
+        .then((response) => {
+          if (!response.ok) {
+            throw new Error("content");
+          }
+          return response.json();
+        });
+    })();
+  </script>
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to main content</a>
+  <p id="content-load-error" class="content-load-error" hidden>The latest page content could not be loaded. The version shown may be out of date.</p>
   <canvas id="sparkle-canvas" class="sparkle-canvas" aria-hidden="true"></canvas>
   <header class="site-header" id="top">
     <div class="container header-inner">
@@ -48,13 +62,13 @@
 
       <nav class="site-nav" id="site-nav" aria-label="Primary">
         <ul class="nav-list">
-          <li><a href="#about">About</a></li>
-          <li><a href="#education">Education</a></li>
-          <li><a href="#leadership">Leadership</a></li>
-          <li><a href="#skills">Skills</a></li>
-          <li><a href="#certifications">Certifications</a></li>
-          <li><a href="#projects">Projects</a></li>
-          <li><a href="#contact">Contact</a></li>
+          <li><a href="#about" data-nav-section="about">About</a></li>
+          <li><a href="#education" data-nav-section="education">Education</a></li>
+          <li><a href="#leadership" data-nav-section="leadership">Leadership</a></li>
+          <li><a href="#skills" data-nav-section="skills">Skills</a></li>
+          <li><a href="#certifications" data-nav-section="certifications">Certifications</a></li>
+          <li><a href="#projects" data-nav-section="projects">Projects</a></li>
+          <li><a href="#contact" data-nav-section="contact">Contact</a></li>
         </ul>
       </nav>
 
@@ -84,9 +98,9 @@
       <div class="container hero-layout">
         <div class="hero-main">
         <p class="kicker">
-          <span>Portfolio</span>
+          <span data-hero-kicker-left>Portfolio</span>
           <span class="kicker-dot" aria-hidden="true"></span>
-          <span>Marwadi University</span>
+          <span data-hero-kicker-right>Marwadi University</span>
         </p>
         <h1 id="hero-title" class="hero-title">
           <span class="hero-given">Dhaarmi</span>
@@ -94,9 +108,9 @@
         </h1>
         <div class="hero-copy">
           <p class="hero-role">
-            <span>AI &amp; Data Science Undergraduate</span>
+            <span data-hero-role-left>AI &amp; Data Science Undergraduate</span>
             <span class="role-rule" aria-hidden="true"></span>
-            <span>IEEE WIE Student Chair at Marwadi University</span>
+            <span data-hero-role-right>IEEE WIE Student Chair at Marwadi University</span>
           </p>
           <p class="hero-lead">
             A B.S. Artificial Intelligence &amp; Data Science undergraduate at
@@ -209,7 +223,7 @@
           <p class="edu-place">Marwadi University, Rajkot</p>
           <h3>B.S. Artificial Intelligence &amp; Data Science</h3>
           <p class="edu-meta">2024 – Present · Faculty of Engineering and Technology</p>
-          <p>Undergraduate, Semester 5. Academic year 2026-27.</p>
+          <p class="edu-detail">Undergraduate, Semester 5. Academic year 2026-27.</p>
         </article>
       </div>
     </section>
@@ -363,10 +377,20 @@
           <p class="section-index">06</p>
           <h2 id="projects-title">AI projects</h2>
         </header>
-        <div class="notice-card glass-card" data-reveal>
-          <p class="notice-kicker">Coming soon</p>
-          <h3>Projects coming soon</h3>
-          <p>Project titles, descriptions and links will be added here when they are provided. No sample or placeholder projects are listed.</p>
+        <div id="projects-content">
+        <ul class="project-list">
+          <li class="glass-card project-card" data-reveal>
+            <p class="feature-kicker">Seminar project</p>
+            <h3>Generative AI: seminar and research poster</h3>
+            <p>A seminar presentation on what generative AI is, how the main model families developed, and the risks that come with them, together with a research poster that explains semantic entropy as a way to catch LLM confabulations, after Farquhar, Kossen, Kuhn and Gal (Nature, 2024).</p>
+            <ul class="chip-list">
+              <li>Generative AI</li>
+              <li>Large language models</li>
+              <li>Semantic entropy</li>
+            </ul>
+            <a class="btn btn-ghost" href="projects/generative-ai.html">Read the write-up</a>
+          </li>
+        </ul>
         </div>
       </div>
     </section>
@@ -377,10 +401,12 @@
           <p class="section-index">07</p>
           <h2 id="contact-title">Get in touch</h2>
         </header>
+        <div id="contact-content">
         <div class="notice-card glass-card" data-reveal>
           <p class="notice-kicker">To be added</p>
           <h3>Contact details to be added</h3>
           <p>An email address, GitHub username and other contact links have not been provided yet. No phone number is listed.</p>
+        </div>
         </div>
       </div>
     </section>
@@ -389,13 +415,13 @@
   <footer class="site-footer">
     <div class="container footer-inner">
       <div class="footer-copy">
-        <p>&copy; 2026 <span class="footer-name"><span class="name-given">Dhaarmi</span> <span class="name-family">Kanjiya</span></span>.</p>
+        <p>&copy; <span data-copyright-year>2026</span> <span class="footer-name"><span class="name-given">Dhaarmi</span> <span class="name-family">Kanjiya</span></span>.</p>
         <p class="footer-course">Built for Intelligent Web Designing (01AL0501), Marwadi University.</p>
       </div>
       <a href="#top">Back to top</a>
     </div>
   </footer>
 
-  <script src="js/main.js"></script>
+  <script type="module" src="js/main.js"></script>
 </body>
 </html>

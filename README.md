@@ -7,7 +7,7 @@ A responsive static portfolio website built for **Experiment 1** of **Intelligen
 **Institution:** Faculty of Engineering and Technology, Marwadi University, Rajkot  
 **Academic year:** 2026-27
 
-The page contains only facts that were provided for this practical (student records, LinkedIn profile screenshots, and a research poster on semantic entropy). No metric, contact address, skill percentage, internship or affiliation was invented. Contact details that are still unknown are marked “to be added”. The public page does not display a student enrolment number or class code.
+The page contains only facts that were provided for this practical (student records, LinkedIn profile screenshots, and a research poster on semantic entropy). No metric, skill percentage, internship or affiliation was invented. The only contact detail shown is the university email that was provided. Other contact details have not been added. The public page does not display a student enrolment number or class code.
 
 Live URL (GitHub Pages): https://dhaarmi01.github.io/AI_Project_Portfolio/
 
@@ -27,9 +27,8 @@ The public page is built from `content.json`. A research-poster write-up, Catchi
 - Leadership presented as a timeline
 - Initials monogram (DK) and an SVG favicon; no photograph
 - A research-poster project on semantic entropy and LLM confabulations, with a card on the home page and a dedicated write-up
-- Contact marked “to be added”
 - Page copy is stored in `content.json` and rendered in the browser
-- No email address, phone number, GitHub link or LinkedIn URL (those details were not provided)
+- Contact lists the university email as a mailto link; no phone number, GitHub link or LinkedIn URL has been added
 - Vanilla JavaScript (ES6+ only; no build tools or frameworks)
 - Hosted on GitHub Pages (static files only)
 
@@ -97,6 +96,14 @@ git add index.html content.json css/style.css js/ projects/ README.md
 git commit -m "Keep only the semantic-entropy research poster as a project"
 git checkout main
 git merge --no-ff feature/research-paper-project -m "Merge branch 'feature/research-paper-project'"
+```
+
+```bash
+git checkout -b feature/contact-email
+git add index.html content.json css/style.css js/render.js README.md
+git commit -m "Add the university email to the contact section"
+git checkout main
+git merge --no-ff feature/contact-email -m "Merge branch 'feature/contact-email'"
 ```
 
 Earlier feature branches remain in the local history. Inspect the history with:

@@ -277,14 +277,18 @@ const applyContact = (root, data, base) => {
     return;
   }
   host.innerHTML = `
-        <ul class="contact-links">
+        <div class="notice-card glass-card contact-card" data-reveal>
+          <ul class="contact-links">
           ${links
-            .map(
-              (item) =>
-                `<li data-reveal><a href="${escapeHtml(resolveHref(item.href, base))}">${escapeHtml(item.label)}</a></li>`
-            )
+            .map((item) => {
+              const kicker = item.kicker
+                ? `<p class="notice-kicker">${escapeHtml(item.kicker)}</p>`
+                : "";
+              return `<li>${kicker}<a href="${escapeHtml(resolveHref(item.href, base))}">${escapeHtml(item.label)}</a></li>`;
+            })
             .join("")}
-        </ul>`;
+          </ul>
+        </div>`;
 };
 
 export const applyContent = (root, data, options = {}) => {

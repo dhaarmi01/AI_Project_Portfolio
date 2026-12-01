@@ -7,11 +7,11 @@ A responsive static portfolio website built for **Experiment 1** of **Intelligen
 **Institution:** Faculty of Engineering and Technology, Marwadi University, Rajkot  
 **Academic year:** 2026-27
 
-The page contains only facts that were provided for this practical (student records, LinkedIn profile screenshots, and the Generative AI seminar presentation and research poster). No metric, contact address, skill percentage, internship or affiliation was invented. Contact details that are still unknown are marked “to be added”. The public page does not display a student enrolment number or class code.
+The page contains only facts that were provided for this practical (student records, LinkedIn profile screenshots, and a research poster on semantic entropy). No metric, contact address, skill percentage, internship or affiliation was invented. Contact details that are still unknown are marked “to be added”. The public page does not display a student enrolment number or class code.
 
 Live URL (GitHub Pages): https://dhaarmi01.github.io/AI_Project_Portfolio/
 
-The public page is built from `content.json`. A Generative AI seminar and research-poster write-up is included as a project, with a dedicated page at `projects/generative-ai.html`. New work in this tree is committed locally and is not on the live site until it is pushed.
+The public page is built from `content.json`. A research-poster write-up, Catching LLM Confabulations with Semantic Entropy, is included as a project, with a dedicated page at `projects/semantic-entropy.html`. New work in this tree is committed locally and is not on the live site until it is pushed.
 
 ## Features
 
@@ -26,7 +26,7 @@ The public page is built from `content.json`. A Generative AI seminar and resear
 - Skills listed as named chips in groups — no invented proficiency percentages
 - Leadership presented as a timeline
 - Initials monogram (DK) and an SVG favicon; no photograph
-- A Generative AI seminar and research-poster project, with a card on the home page and a dedicated write-up
+- A research-poster project on semantic entropy and LLM confabulations, with a card on the home page and a dedicated write-up
 - Contact marked “to be added”
 - Page copy is stored in `content.json` and rendered in the browser
 - No email address, phone number, GitHub link or LinkedIn URL (those details were not provided)
@@ -49,7 +49,7 @@ The public page is built from `content.json`. A Generative AI seminar and resear
 │   ├── util.js
 │   └── project-page.js
 ├── projects/
-│   └── generative-ai.html
+│   └── semantic-entropy.html
 └── README.md
 ```
 
@@ -92,11 +92,11 @@ git merge --no-ff feature/premium-redesign -m "Merge branch 'feature/premium-red
 ```
 
 ```bash
-git checkout -b feature/genai-project
+git checkout -b feature/research-paper-project
 git add index.html content.json css/style.css js/ projects/ README.md
-git commit -m "Add a Generative AI seminar and research-poster project"
+git commit -m "Keep only the semantic-entropy research poster as a project"
 git checkout main
-git merge --no-ff feature/genai-project -m "Merge branch 'feature/genai-project'"
+git merge --no-ff feature/research-paper-project -m "Merge branch 'feature/research-paper-project'"
 ```
 
 Earlier feature branches remain in the local history. Inspect the history with:
@@ -107,7 +107,7 @@ git log --oneline --graph --all
 
 ## Repository and GitHub Pages
 
-The live site is served from `https://github.com/dhaarmi01/AI_Project_Portfolio`, with Pages set to deploy from the `main` branch root. The Generative AI project page and `content.json` rendering in this tree are local until they are pushed.
+The live site is served from `https://github.com/dhaarmi01/AI_Project_Portfolio`, with Pages set to deploy from the `main` branch root. The semantic-entropy project page and `content.json` rendering in this tree are local until they are pushed.
 
 ## Technologies
 

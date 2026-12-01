@@ -198,20 +198,18 @@
     "emptyMessage": "Project titles, descriptions and links will be added here when they are provided. No sample or placeholder projects are listed.",
     "items": [
       {
-        "id": "gen-ai-seminar",
-        "kicker": "Seminar project",
-        "title": "Generative AI: seminar and research poster",
-        "summary": "A seminar presentation on what generative AI is, how the main model families developed, and the risks that come with them, together with a research poster that explains semantic entropy as a way to catch LLM confabulations, after Farquhar, Kossen, Kuhn and Gal (Nature, 2024).",
-        "href": "projects/generative-ai.html",
+        "id": "semantic-entropy",
+        "kicker": "Research poster",
+        "title": "Catching LLM Confabulations with Semantic Entropy",
+        "summary": "A research poster on “Detecting hallucinations in large language models using semantic entropy,” by Farquhar, Kossen, Kuhn and Gal (Nature 630, 2024). The poster explains semantic entropy as a way to catch LLM confabulations, using only findings reported in the paper and a labelled toy illustration drawn for the poster.",
+        "href": "projects/semantic-entropy.html",
         "linkLabel": "Read the write-up",
         "tags": [
-          "Generative AI",
-          "Large language models",
-          "Semantic entropy"
+          "Semantic entropy",
+          "LLM confabulations",
+          "Nature 2024"
         ],
         "page": {
-          "overview": "This is Dhaarmi Kanjiya’s Generative AI seminar project: a presentation covering the idea of generative AI, a short history, core model families, large language models, multimodal systems, training, fine-tuning and retrieval-augmented generation, applications, risks, ethics and regulation, and future trends, plus a research poster that summarises a 2024 Nature paper on detecting confabulations with semantic entropy.\n\nIt is a seminar and a poster, not a software system. The experiments, models and numerical results quoted below are those reported in the cited papers and official texts, or in a student-made toy example on the poster that is labelled as such. They are not presented as results obtained by re-running the work.",
-          "credit": "Credit for the research on semantic entropy belongs to Sebastian Farquhar, Jannik Kossen, Lorenz Kuhn and Yarin Gal at the University of Oxford. The poster is the student’s own summary of their published work; the diagrams, chart and toy example on the poster were drawn for the seminar, not taken from the paper’s figures.",
           "problem": "“Hallucination” is used for many different large language model failures. The paper that the poster summarises, Farquhar et al. in Nature 630, 625–630 (2024), targets one kind: confabulations — fluent answers that are wrong and arbitrary, meaning they change when only the random seed changes.\n\nThe paper’s example: asked for the target of the drug Sotorasib, one model answers KRAS G12C (right) on some runs and KRAS G12D (wrong) on others, for the identical prompt. The work does not cover mistakes repeated consistently because of faulty training data, “lies” told to earn a reward, or systematic reasoning failures.\n\nWhy it matters, as the paper discusses: made-up legal precedents, false news facts, and risks in medicine (radiology). A warning is needed that works on new questions humans may not be able to check.",
           "keyIdea": "If a model really knows an answer, repeated attempts should agree in meaning, even if the wording changes. Uncertainty should therefore be measured over meanings, not word strings; many different meanings signal a likely confabulation. The same research group first proposed this idea in a 2023 ICLR paper on semantic uncertainty.",
           "methodIntro": "Semantic entropy, as described in the Methods of Farquhar et al. (2024) and summarised on the poster, has three steps for a question x.",
@@ -285,51 +283,8 @@
           "strengths": "The method is label-free, general across the domains and models tested, and has a black-box variant.",
           "limits": "Limits stated in the paper include the following. It finds confabulations only, not consistent errors from bad training data, reward-driven falsehoods or systematic reasoning faults, and it gives no factuality guarantee. Grouping is context-sensitive: “1 October 1998” versus “1998” were split, giving a falsely high semantic entropy. Scoring against fixed reference answers makes the reported results a lower bound. In the paragraph setting, question generation is the main error source. Sampling and entailment calls add compute (Supplementary Note 3).",
           "studentView": "The poster also records a student’s reading of practical limits: about ten samples plus entailment checks per query may be slow for live chat; the judge models (a GPT-4 grader, and GPT-3.5 or DeBERTa) can also err; and all of the benchmarks are in English, so other languages are untested.",
-          "seminarIntro": "The seminar presentation walked through generative AI as a technical subject, citing original papers and official texts rather than treating regulation and evaluation as an afterthought. Highlights from each section are below. Numbers and wording follow the sources listed on those slides.",
-          "seminarSections": [
-            {
-              "title": "What generative AI is",
-              "body": "NIST AI 600-1 (26 July 2024), the U.S. Generative AI Profile, quotes a definition from U.S. Executive Order 14110: models that emulate the structure and characteristics of input data to generate derived synthetic content — images, video, audio, text and other digital content. In that profile, “GAI” generally means generative foundation models, but not all generative AI is derived from foundation models."
-            },
-            {
-              "title": "Generative models and foundation models",
-              "body": "Discriminative models learn a mapping from inputs to labels. Generative models aim to model the data distribution itself and produce new samples like the data. In a GAN, those roles are the discriminator and the generator. Foundation models, as described by Stanford CRFM in August 2021, are trained on broad data, often with self-supervision, and then adapted to many downstream tasks."
-            },
-            {
-              "title": "A short history",
-              "body": "The seminar’s timeline ran from variational autoencoders (Kingma and Welling, 20 December 2013) and generative adversarial nets (Goodfellow et al., June 2014), through the Transformer (Vaswani et al., posted June 2017, NeurIPS 2017) and OpenAI’s generative pre-training (11 June 2018), to GPT-3 (Brown et al., May 2020, NeurIPS 2020) and ChatGPT (OpenAI, 30 November 2022), a conversational system trained with reinforcement learning from human feedback."
-            },
-            {
-              "title": "Core model families",
-              "body": "VAEs train a recognition model and a generative decoder with a reparameterized variational lower bound, so continuous latent-variable models can use standard stochastic gradients. GANs train a generator and a discriminator in a minimax game; in the nonparametric limit there is a unique solution in which the generator recovers the data distribution and the discriminator outputs 1/2 everywhere. The seminar treats these as complementary families, not one lineage. The Transformer dropped recurrence and convolution in favour of attention only, with scaled dot-product attention and several heads in parallel, and became the dominant sequence architecture behind the GPT, BERT, Llama and multimodal models in the deck. Diffusion models learn to reverse a noise-adding Markov process (DDPM; Ho, Jain and Abbeel, June 2020, NeurIPS 2020). Latent diffusion (Rombach et al., December 2021, CVPR 2022) runs that process in a compressed latent space, with text-conditioned high-resolution synthesis."
-            },
-            {
-              "title": "Large language models",
-              "body": "GPT-3 is an autoregressive model with 175 billion parameters, tested with no gradient updates, as zero-shot, one-shot and few-shot learning from the prompt alone. The authors reported strong results on many NLP tasks, and also failures on some tasks, training-data contamination issues, and news samples that human evaluators found hard to tell from human-written articles. InstructGPT adds supervised fine-tuning on human demonstrations and RLHF; on the authors’ prompt distribution, a 1.3 billion parameter InstructGPT was preferred to 175 billion parameter GPT-3. ChatGPT (30 November 2022) uses the same RLHF approach with dialogue data, fine-tuned from a GPT-3.5-series model; OpenAI notes that it can still produce plausible but incorrect answers. Llama 3.1 (23 July 2024) is a dense Transformer with 405 billion parameters, a 128K-token context window, and about 15 trillion pre-training tokens (compared with 1.8 trillion for Llama 2). Pre-trained and post-trained 405B weights were publicly released, with the Llama Guard 3 safety model alongside."
-            },
-            {
-              "title": "Multimodal models",
-              "body": "CLIP learns which caption matches which image, trained on 400 million image–text pairs, and matches the original ResNet-50’s ImageNet accuracy in a zero-shot setting without using ImageNet’s 1.28 million training examples. The unCLIP work behind DALL·E 2 maps a caption through a prior to a CLIP image embedding and a diffusion decoder. GPT-4 (OpenAI, 14 March 2023) accepts image and text inputs and emits text; the technical report states that some aspects of performance were predicted from models trained with no more than 1/1,000th of GPT-4’s compute. Gemini (Google, 6 December 2023) was trained jointly on image, audio, video and text, in three sizes (Ultra, Pro and Nano). The authors reported that Ultra advanced the state of the art on 30 of 32 benchmarks examined; those are the authors’ results, not independently re-run in the seminar."
-            },
-            {
-              "title": "Training, fine-tuning and RAG",
-              "body": "The usual recipe is large-scale self-supervised pre-training, such as next-token prediction, followed by fine-tuning on a downstream task — a pattern popularised by BERT (Devlin et al., NAACL-HLT 2019). Scaling laws described by Kaplan et al. (23 January 2020) say that loss follows power-law trends with model size, dataset size or compute when the other factors are not bottlenecks; the seminar slide is schematic, not a plot of the original data. LoRA (Hu et al., June 2021) keeps pre-trained weights frozen and trains low-rank matrices; in the authors’ GPT-3 175B experiments versus Adam full fine-tuning this used 10,000× fewer trainable parameters and 3× less GPU memory, with quality on par or better. Retrieval-augmented generation (Lewis et al., NeurIPS 2020) combines a dense non-parametric index with a pre-trained generator. The authors argue that knowledge in the index can be revised and inspected, and that RAG can reduce some hallucinations compared with parametric-only models. They do not claim that it eliminates errors."
-            },
-            {
-              "title": "Applications",
-              "body": "AlphaFold (Jumper et al., Nature, 15 July 2021) is presented as the first computational method that can regularly predict protein structures with atomic accuracy, even when no similar structure is known, and was validated in CASP14. Codex is a GPT language model fine-tuned on public code and evaluated with HumanEval, which checks functional correctness of generated programs. The IndiaAI Mission, approved by the Union Cabinet on 7 March 2024, has a total outlay of Rs. 10,371.92 crore and planned public AI compute capacity of 10,000+ GPUs, with pillars for public compute, indigenous foundation models, datasets, application development, FutureSkills, startup financing, and Safe & Trusted AI."
-            },
-            {
-              "title": "Risks, ethics and regulation",
-              "body": "The seminar highlighted six of the twelve risks listed in NIST AI 600-1: confabulation (confidently stated but false content); harmful bias or homogenization; information integrity; intellectual property; data privacy; and environmental impacts from high compute use. Ethics and standards discussed were UNESCO’s Recommendation on the Ethics of AI (23 November 2021), the NIST AI Risk Management Framework 1.0 (26 January 2023), and ISO/IEC 42001:2023 (18 December 2023), the first international AI management-system standard — the full ISO text is paywalled; ISO’s public page confirms the title, scope and date. The EU AI Act, Regulation (EU) 2024/1689 of 13 June 2024, was published in the Official Journal on 12 July 2024. It is binding EU law with a risk-based approach. Article 50 transparency duties apply from 2 August 2026: tell people when they are interacting with an AI system, mark AI-generated outputs in a machine-readable way, and label deepfakes."
-            },
-            {
-              "title": "Future trends and conclusion",
-              "body": "Trends to watch, as the seminar framed them, include scaling (with the caveat that scaling laws are empirical regularities, not guarantees), more predictable training runs, multimodality, longer context, tool use and openly released weights, and governance through the EU AI Act, NIST frameworks, ISO/IEC 42001 and the IndiaAI Mission. The takeaway on the closing slide was to cite claims to original papers and official texts, and to treat regulation and evaluation as part of the technical subject."
-            }
-          ],
-          "takeaway": "Judge uncertainty by meaning, not wording. In the work summarised on the poster, refusing questions with high semantic entropy raised accuracy, and confabulations were a major error source. The paper points to extensions such as summarisation, cross-examination with rephrased or counterfactual inputs, and splitting aleatoric from epistemic uncertainty. A practical reading on the poster is to look at cheaper variants, multilingual tests, and automatic retrieval when semantic entropy is high. For generative AI more broadly, the seminar’s conclusion was the same discipline it started with: keep claims tied to their sources, and keep risks and rules in the same frame as the models.",
-          "tools": "This project is a seminar presentation and a research poster, not a trained model or an implemented detector. The poster summarises methods and models reported by Farquhar et al., including semantic entropy, an NLI entailment judge (DeBERTa-large-MNLI or a prompted LLM; the authors used GPT-3.5 as the judge), a GPT-4 grader, and the paper’s evaluation models (LLaMA 2 Chat, Falcon Instruct and Mistral Instruct). The authors’ code is published as jlko/semantic_uncertainty on GitHub. The seminar slides cite the papers and official texts listed below.",
+          "takeaway": "Judge uncertainty by meaning, not wording. In the work summarised on the poster, refusing questions with high semantic entropy raised accuracy, and confabulations were a major error source. The paper points to extensions such as summarisation, cross-examination with rephrased or counterfactual inputs, and splitting aleatoric from epistemic uncertainty. A practical reading on the poster is to look at cheaper variants, multilingual tests, and automatic retrieval when semantic entropy is high.",
+          "tools": "This project is a research poster, not a trained model or an implemented detector. The poster summarises methods and models reported by Farquhar et al., including semantic entropy, an NLI entailment judge (DeBERTa-large-MNLI or a prompted LLM; the authors used GPT-3.5 as the judge), a GPT-4 grader, and the paper’s evaluation models (LLaMA 2 Chat, Falcon Instruct and Mistral Instruct). The authors’ code is published as jlko/semantic_uncertainty on GitHub.",
           "posterReferences": [
             {
               "id": "P1",
@@ -352,153 +307,8 @@
               "href": "https://github.com/jlko/semantic_uncertainty"
             }
           ],
-          "seminarReferences": [
-            {
-              "id": "1",
-              "text": "Kingma & Welling, Auto-Encoding Variational Bayes, arXiv:1312.6114, 20 Dec 2013.",
-              "href": "https://arxiv.org/abs/1312.6114"
-            },
-            {
-              "id": "2",
-              "text": "Goodfellow et al., Generative Adversarial Nets, arXiv:1406.2661, Jun 2014.",
-              "href": "https://arxiv.org/abs/1406.2661"
-            },
-            {
-              "id": "3",
-              "text": "Vaswani et al., Attention Is All You Need, arXiv:1706.03762, Jun 2017.",
-              "href": "https://arxiv.org/abs/1706.03762"
-            },
-            {
-              "id": "4",
-              "text": "Radford et al., Improving Language Understanding by Generative Pre-Training, OpenAI, 11 Jun 2018.",
-              "href": "https://openai.com/index/language-unsupervised/"
-            },
-            {
-              "id": "5",
-              "text": "Devlin et al., BERT, arXiv:1810.04805.",
-              "href": "https://arxiv.org/abs/1810.04805"
-            },
-            {
-              "id": "6",
-              "text": "Kaplan et al., Scaling Laws for Neural Language Models, arXiv:2001.08361, 23 Jan 2020.",
-              "href": "https://arxiv.org/abs/2001.08361"
-            },
-            {
-              "id": "7",
-              "text": "Lewis et al., Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks, arXiv:2005.11401, May 2020.",
-              "href": "https://arxiv.org/abs/2005.11401"
-            },
-            {
-              "id": "8",
-              "text": "Brown et al., Language Models are Few-Shot Learners, arXiv:2005.14165, May 2020.",
-              "href": "https://arxiv.org/abs/2005.14165"
-            },
-            {
-              "id": "9",
-              "text": "Ho, Jain, Abbeel, Denoising Diffusion Probabilistic Models, arXiv:2006.11239, Jun 2020.",
-              "href": "https://arxiv.org/abs/2006.11239"
-            },
-            {
-              "id": "10",
-              "text": "Radford et al., CLIP, arXiv:2103.00020, 26 Feb 2021.",
-              "href": "https://arxiv.org/abs/2103.00020"
-            },
-            {
-              "id": "11",
-              "text": "Hu et al., LoRA, arXiv:2106.09685, Jun 2021.",
-              "href": "https://arxiv.org/abs/2106.09685"
-            },
-            {
-              "id": "12",
-              "text": "Chen et al., Evaluating Large Language Models Trained on Code, arXiv:2107.03374, Jul 2021.",
-              "href": "https://arxiv.org/abs/2107.03374"
-            },
-            {
-              "id": "13",
-              "text": "Jumper et al., AlphaFold, Nature, 15 Jul 2021.",
-              "href": "https://doi.org/10.1038/s41586-021-03819-2"
-            },
-            {
-              "id": "14",
-              "text": "Bommasani et al., On the Opportunities and Risks of Foundation Models, arXiv:2108.07258, Aug 2021.",
-              "href": "https://arxiv.org/abs/2108.07258"
-            },
-            {
-              "id": "15",
-              "text": "UNESCO, Recommendation on the Ethics of AI, 23 Nov 2021.",
-              "href": "https://www.unesco.org/en/legal-affairs/recommendation-ethics-artificial-intelligence"
-            },
-            {
-              "id": "16",
-              "text": "Rombach et al., Latent Diffusion Models, arXiv:2112.10752, Dec 2021.",
-              "href": "https://arxiv.org/abs/2112.10752"
-            },
-            {
-              "id": "17",
-              "text": "Ouyang et al., InstructGPT, arXiv:2203.02155, Mar 2022.",
-              "href": "https://arxiv.org/abs/2203.02155"
-            },
-            {
-              "id": "18",
-              "text": "Ramesh et al., Hierarchical Text-Conditional Image Generation with CLIP Latents, arXiv:2204.06125, Apr 2022.",
-              "href": "https://arxiv.org/abs/2204.06125"
-            },
-            {
-              "id": "19",
-              "text": "OpenAI, DALL·E 2.",
-              "href": "https://openai.com/index/dall-e-2/"
-            },
-            {
-              "id": "20",
-              "text": "OpenAI, Introducing ChatGPT, 30 Nov 2022.",
-              "href": "https://openai.com/index/chatgpt/"
-            },
-            {
-              "id": "21",
-              "text": "NIST, AI RMF 1.0, 26 Jan 2023.",
-              "href": "https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-ai-rmf-10"
-            },
-            {
-              "id": "22",
-              "text": "OpenAI, GPT-4, 14 Mar 2023; GPT-4 Technical Report, arXiv:2303.08774.",
-              "href": "https://arxiv.org/abs/2303.08774"
-            },
-            {
-              "id": "23",
-              "text": "Google, Introducing Gemini, 6 Dec 2023; arXiv:2312.11805.",
-              "href": "https://arxiv.org/abs/2312.11805"
-            },
-            {
-              "id": "24",
-              "text": "ISO/IEC 42001:2023, published 18 Dec 2023.",
-              "href": "https://www.iso.org/standard/42001"
-            },
-            {
-              "id": "25",
-              "text": "Press Information Bureau, IndiaAI Mission approval, 7 Mar 2024.",
-              "href": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2012355"
-            },
-            {
-              "id": "26",
-              "text": "Regulation (EU) 2024/1689 (AI Act), 13 Jun 2024.",
-              "href": "https://eur-lex.europa.eu/eli/reg/2024/1689/oj/eng"
-            },
-            {
-              "id": "27",
-              "text": "European Commission, Article 50 transparency FAQ.",
-              "href": "https://digital-strategy.ec.europa.eu/en/faqs/transparency-obligations-under-article-50-ai-act"
-            },
-            {
-              "id": "28",
-              "text": "NIST AI 600-1, Generative AI Profile, 26 Jul 2024.",
-              "href": "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.600-1.pdf"
-            },
-            {
-              "id": "29",
-              "text": "Llama Team, The Llama 3 Herd of Models, arXiv:2407.21783, 23 Jul 2024.",
-              "href": "https://arxiv.org/abs/2407.21783"
-            }
-          ]
+          "overview": "This is Dhaarmi Kanjiya’s research-poster project on the paper “Detecting hallucinations in large language models using semantic entropy,” by S. Farquhar, J. Kossen, L. Kuhn and Y. Gal, Nature 630, 625–630 (2024). The poster is titled Catching LLM Confabulations with Semantic Entropy.\n\nIt is a study and a poster, not a software system and not a detector that was built or trained for this project. The experiments, models and numerical results quoted below are those reported in the paper, or in a student-made toy example on the poster that is labelled as such. They are not presented as results obtained by re-running the work.",
+          "credit": "Credit for the research belongs to Sebastian Farquhar, Jannik Kossen, Lorenz Kuhn and Yarin Gal at the University of Oxford. The poster is the student’s own summary of their published work; the diagrams, chart and toy example on the poster were drawn for this project, not taken from the paper’s figures."
         }
       }
     ]

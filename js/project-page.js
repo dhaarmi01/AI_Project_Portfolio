@@ -135,16 +135,6 @@ export const renderProjectPage = async (projectId) => {
     desc.setAttribute("content", project.summary || "");
   }
 
-  const sections = (page.seminarSections || [])
-    .map(
-      (item) => `
-      <article class="seminar-card glass-card" data-reveal>
-        <h3>${escapeHtml(item.title)}</h3>
-        ${paragraphs(item.body)}
-      </article>`
-    )
-    .join("");
-
   const notes = (page.resultsNotes || [])
     .map((item) => `<li>${formatInline(item)}</li>`)
     .join("");
@@ -212,12 +202,6 @@ export const renderProjectPage = async (projectId) => {
     </section>
 
     <section class="project-block" data-reveal>
-      <h2>Seminar highlights</h2>
-      ${paragraphs(page.seminarIntro)}
-      <div class="seminar-grid">${sections}</div>
-    </section>
-
-    <section class="project-block" data-reveal>
       <h2>Takeaway</h2>
       ${paragraphs(page.takeaway)}
     </section>
@@ -229,10 +213,7 @@ export const renderProjectPage = async (projectId) => {
 
     <section class="project-block" data-reveal>
       <h2>References</h2>
-      <h3 class="ref-heading">Poster sources</h3>
-      ${refList(page.posterReferences)}
-      <h3 class="ref-heading">Seminar sources</h3>
-      ${refList(page.seminarReferences)}
+      ${refList(page.posterReferences || page.references)}
     </section>
   `;
 };

@@ -1443,18 +1443,6 @@ main {
   color: var(--ink-muted);
 }
 
-.seminar-grid {
-  display: grid;
-  gap: 1rem;
-}
-
-.seminar-card {
-  padding: 1.15rem 1.2rem 0.85rem;
-}
-
-.seminar-card p:last-child {
-  margin-bottom: 0;
-}
 
 .ref-list {
   list-style: none;

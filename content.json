@@ -319,6 +319,12 @@
     "emptyKicker": "To be added",
     "emptyTitle": "Contact details to be added",
     "emptyMessage": "An email address, GitHub username and other contact links have not been provided yet. No phone number is listed.",
-    "links": []
+    "links": [
+      {
+        "kicker": "Email",
+        "label": "dhaarmi.kanjiya130009@marwadiuniversity.ac.in",
+        "href": "mailto:dhaarmi.kanjiya130009@marwadiuniversity.ac.in"
+      }
+    ]
   }
 }
